@@ -2,8 +2,6 @@
 
 A production-grade LangGraph agent with Plan -> Act -> Reflect cycles, Redis checkpointing, human-in-the-loop approval, local Docker sandboxing, and full observability.
 
----
-
 ## Architecture
 
 ```
@@ -93,8 +91,6 @@ A production-grade LangGraph agent with Plan -> Act -> Reflect cycles, Redis che
 - **Structured logging** via `structlog`
 - **`uv`** for dependency management and packaging
 
----
-
 ## Project Structure
 
 ```
@@ -152,8 +148,6 @@ agent-orchestration/
     └── init_db.py
 ```
 
----
-
 ## Prerequisites
 
 - Python 3.12+
@@ -162,7 +156,6 @@ agent-orchestration/
 - Redis 7+
 - Postgres 16+
 
----
 
 ## Setup
 
@@ -309,8 +302,6 @@ curl -X POST http://localhost:8080/hitl/decide \
   }'
 ```
 
----
-
 ## Tools
 
 | Tool | Description | Risk | Rate Limit |
@@ -323,7 +314,6 @@ curl -X POST http://localhost:8080/hitl/decide \
 
 Rate limits are per `(user_id, tool)` using a Redis sliding window. All limits are configurable in `tools/rate_limiter.py`.
 
----
 
 ## Observability
 
@@ -353,8 +343,6 @@ Rate limits are per `(user_id, tool)` using a Redis sliding window. All limits a
 curl http://localhost:8080/metrics
 ```
 
----
-
 ## Memory
 
 ### Short-term (Redis)
@@ -371,7 +359,6 @@ user_id | session_id | task | plan | tool_results | reflection | is_complete | c
 
 Future sessions retrieve relevant past episodes via Postgres full-text search over the `task` field, giving the agent context from prior work.
 
----
 
 ## Development
 
@@ -415,8 +402,6 @@ uv run pytest --cov=src/agent --cov-report=term-missing
 - [ ] Add alerting rules in Grafana for `agent_tool_errors_total` and `agent_hitl_pending`
 - [ ] Rotate `GOOGLE_API_KEY` via Secret Manager (GCP/AWS) rather than `.env`
 - [ ] Set `max_iterations` per user tier to control LLM cost
-
----
 
 ## Tech Stack
 
